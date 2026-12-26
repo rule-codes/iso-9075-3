@@ -1,1 +1,4 @@
-@_exported public import ISO_9075_Call_Level_Interface
+#if Interface
+    @_exported public import Cardinal
+    @_exported public import ISO_9075_2
+#endif

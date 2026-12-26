@@ -26,3 +26,19 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### ISO_9075_3
+
+- `ISO.9075.3` (enum)
+- `ISO.9075.3.Connection` (protocol)
+- `ISO.9075.3.Database` (protocol)
+- `ISO.9075.3.Diagnostic` (struct)
+- `ISO.9075.3.Diagnostic.State` (struct)
+- `ISO.9075.3.Error` (enum)
+- `ISO.9075.3.Failure` (enum)
+- `ISO.9075.3.Iteration` (enum)
+- `ISO.9075.3.Reader` (protocol)
+- `ISO.9075.3.Row` (protocol)
+- `ISO.9075.3.Transaction` (enum)

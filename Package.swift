@@ -18,17 +18,15 @@ let package = Package(
         .trait(name: "Interface", description: "The call-level interface of ISO 9075 Part 3: connection, row and reader")
     ],
     dependencies: [
-        .package(
-            url: "https://github.com/rule-codes/iso-9075",
-            branch: "main",
-            traits: [.trait(name: "Interface", condition: .when(traits: ["Interface"]))]
-        )
+        .package(url: "https://github.com/rule-codes/iso-9075-2", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
     ],
     targets: [
         .target(
             name: "ISO 9075-3",
             dependencies: [
-                .product(name: "ISO 9075 Call-Level Interface", package: "iso-9075")
+                .product(name: "ISO 9075-2", package: "iso-9075-2", condition: .when(traits: ["Interface"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Interface"])),
             ]
         ),
         .testTarget(
