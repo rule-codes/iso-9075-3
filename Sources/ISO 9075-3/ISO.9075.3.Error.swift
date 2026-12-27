@@ -1,6 +1,6 @@
 #if Interface
     extension ISO.`9075`.`3` {
-        public enum Error: Swift::Error, Hashable, Sendable {
+        public enum Error: Swift::Error, Hashable {
             case connection(String)
             case execution(String)
             case decoding(String)
