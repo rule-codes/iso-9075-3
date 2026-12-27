@@ -16,7 +16,7 @@
 
     extension ISO.`9075`.`3`.Diagnostic.State {
         private static func admits(_ byte: UInt8) -> Bool {
-            (UInt8(ascii: "0")...UInt8(ascii: "9")).contains(byte) || (UInt8(ascii: "A")...UInt8(ascii: "Z")).contains(byte)
+            (0x30...0x39).contains(byte) || (0x41...0x5A).contains(byte)
         }
 
         public var `class`: Substring { rawValue.prefix(2) }

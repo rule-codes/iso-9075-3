@@ -93,6 +93,27 @@
                 #expect(titles == [.text("Groceries")])
             }
 
+            @Test func `a read that nothing stops visits every row, in order`() throws {
+                var titles: [ISO.`9075`.`2`.Value] = []
+                try connection.fetchEach(fragment) { row throws(ISO.`9075`.`3`.Error) in
+                    try row.value(at: 0)
+                } body: { title in
+                    titles.append(title)
+                    return .proceed
+                }
+                #expect(titles == [.text("Groceries"), .text("Call mom")])
+            }
+
+            @Test func `an invalid value stops a row by row read as the database's binding error`() {
+                #expect(throws: ISO.`9075`.`3`.Failure<Refusal>.database(.binding(ISO.`9075`.`2`.Value.Failure("unencodable")))) {
+                    try connection.fetchEach("SELECT \(.invalid(ISO.`9075`.`2`.Value.Failure("unencodable")))") { _ throws(ISO.`9075`.`3`.Error) in
+                        0
+                    } body: { _ throws(Refusal) in
+                        .proceed
+                    }
+                }
+            }
+
             @Test func `an error the body throws reaches the caller as the body's own`() {
                 #expect(throws: ISO.`9075`.`3`.Failure<Refusal>.body(Refusal())) {
                     try connection.fetchEach(fragment) { _ throws(ISO.`9075`.`3`.Error) in
@@ -290,6 +311,8 @@
                 #expect(ISO.`9075`.`3`.Diagnostic.State(rawValue: "2350") == nil)
                 #expect(ISO.`9075`.`3`.Diagnostic.State(rawValue: "23p01") == nil)
                 #expect(ISO.`9075`.`3`.Diagnostic.State(rawValue: "235051") == nil)
+                #expect(ISO.`9075`.`3`.Diagnostic.State(rawValue: "09AZ0")?.rawValue == "09AZ0")
+                #expect(["/0000", ":0000", "@0000", "[0000"].allSatisfy { ISO.`9075`.`3`.Diagnostic.State(rawValue: $0) == nil })
             }
 
             @Test func `a state's class is its first two characters`() {
