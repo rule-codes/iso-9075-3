@@ -1,6 +1,6 @@
 # iso-9075-3
 
-Use this package when you need the call-level interface of ISO 9075-3: a connection, its rows, a reader, a database and their diagnostics.
+Use this package when you need the call-level interface to a SQL database that ISO/IEC 9075-3 (SQL/CLI) describes.
 
 Class: standard.
 
@@ -9,7 +9,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/iso-9075-3", branch: "main")`
-- `.product(name: "ISO 9075-3", package: "iso-9075-3")`, which needs `traits: ["Interface"]` on the `.package` line
+- `.product(name: "ISO 9075-3", package: "iso-9075-3")`
 
 ## Products
 
