@@ -328,12 +328,12 @@
                 let journal = Journal()
                 let captured = Tally()
                 let returned: Tally = try await journal.write { connection throws(ISO.`9075`.`3`.Error) in
-                    captured.count += 1
+                    captured.count = captured.count.add.saturating(1)
                     let result = Tally()
-                    result.count = try connection.execute("DELETE FROM \"a\"") + captured.count
+                    result.count = try connection.execute("DELETE FROM \"a\"").add.saturating(captured.count)
                     return result
                 }
-                returned.count += 100
+                returned.count = try returned.count.add.exact(100)
                 #expect(returned.count == 102)
             }
 
