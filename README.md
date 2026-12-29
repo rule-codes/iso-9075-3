@@ -1,10 +1,12 @@
 # iso-9075-3
 
+An independent implementation of ISO 9075-3. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need the call-level interface to a SQL database that ISO/IEC 9075-3 (SQL/CLI) describes.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
