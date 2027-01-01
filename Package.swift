@@ -20,6 +20,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/iso-9075-2", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -32,7 +33,8 @@ let package = Package(
         .testTarget(
             name: "ISO 9075-3 Tests",
             dependencies: [
-                .target(name: "ISO 9075-3")
+                .target(name: "ISO 9075-3"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Interface"])),
             ]
         ),
     ],

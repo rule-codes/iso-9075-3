@@ -1,5 +1,6 @@
 #if Interface
     import ISO_9075_3
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     struct Numbered: ISO.`9075`.`2`.Dialect {
@@ -225,7 +226,7 @@
 
     extension `ISO 9075 Call-Level Interface Tests` {
         @Suite struct `A database scopes synchronous connection work` {
-            @Test(.timeLimit(.minutes(1))) func `a write scope commits every statement it ran`() async throws {
+            @Test(.hang) func `a write scope commits every statement it ran`() async throws {
                 let journal = Journal()
                 try await journal.write { connection throws(ISO.`9075`.`3`.Error) in
                     _ = try connection.execute("INSERT INTO \"a\" VALUES (\(.int(1)))")
@@ -234,7 +235,7 @@
                 #expect(await journal.committed == [#"INSERT INTO "a" VALUES ($1)"#, #"INSERT INTO "b" VALUES ($1)"#])
             }
 
-            @Test(.timeLimit(.minutes(1))) func `a failing write scope commits nothing`() async throws {
+            @Test(.hang) func `a failing write scope commits nothing`() async throws {
                 let journal = Journal()
                 await #expect(throws: ISO.`9075`.`3`.Error.execution("stop")) {
                     try await journal.write { connection throws(ISO.`9075`.`3`.Error) in
@@ -245,7 +246,7 @@
                 #expect(await journal.committed.isEmpty)
             }
 
-            @Test(.timeLimit(.minutes(1))) func `a write whose body throws its own error commits nothing, and the error comes out as the body's`() async throws {
+            @Test(.hang) func `a write whose body throws its own error commits nothing, and the error comes out as the body's`() async throws {
                 let journal = Journal()
                 await #expect(throws: ISO.`9075`.`3`.Failure<Refusal>.body(Refusal())) {
                     try await journal.write { connection throws(Refusal) in
@@ -260,7 +261,7 @@
                 #expect(await journal.committed.isEmpty)
             }
 
-            @Test(.timeLimit(.minutes(1))) func `a statement's failure inside a body that throws only the interface's error comes out as that error`() async throws {
+            @Test(.hang) func `a statement's failure inside a body that throws only the interface's error comes out as that error`() async throws {
                 let journal = Journal()
                 await #expect(throws: ISO.`9075`.`3`.Error.execution("stop")) {
                     try await journal.write { _ throws(ISO.`9075`.`3`.Error) in throw .execution("stop") }
@@ -273,14 +274,14 @@
                 }
             }
 
-            @Test(.timeLimit(.minutes(1))) func `a rollback scope leaves the database untouched`() async throws {
+            @Test(.hang) func `a rollback scope leaves the database untouched`() async throws {
                 let journal = Journal()
                 let count = try await journal.withRollback { connection throws(ISO.`9075`.`3`.Error) in try connection.execute("DELETE FROM \"a\"") }
                 #expect(count == 1)
                 #expect(await journal.committed.isEmpty)
             }
 
-            @Test(.timeLimit(.minutes(1))) func `altering a database that has no scope of its own for it is a write`() async throws {
+            @Test(.hang) func `altering a database that has no scope of its own for it is a write`() async throws {
                 let journal = Journal()
                 try await journal.alter { connection throws(ISO.`9075`.`3`.Error) in
                     _ = try connection.execute("DROP TABLE \"a\"")
@@ -292,7 +293,7 @@
                 #expect(await journal.committed.count == 1)
             }
 
-            @Test(.timeLimit(.minutes(1))) func `a read scope sees committed statements`() async throws {
+            @Test(.hang) func `a read scope sees committed statements`() async throws {
                 let journal = Journal()
                 _ = try await journal.execute("DELETE FROM \"a\"")
                 let seen = try await journal.read { connection throws(ISO.`9075`.`3`.Error) in
@@ -347,7 +348,7 @@
 
     extension `ISO 9075 Call-Level Interface Tests` {
         @Suite struct `A scope sends its body and its result` {
-            @Test(.timeLimit(.minutes(1))) func `a body captures what is not Sendable and returns what is not Sendable`() async throws {
+            @Test(.hang) func `a body captures what is not Sendable and returns what is not Sendable`() async throws {
                 let journal = Journal()
                 let captured = Tally()
                 let returned: Tally = try await journal.write { connection throws(ISO.`9075`.`3`.Error) in
@@ -360,7 +361,7 @@
                 #expect(returned.count == 102)
             }
 
-            @Test(.timeLimit(.minutes(1))) @MainActor func `a caller on the main actor is on the main actor after the scope`() async throws {
+            @Test(.hang) @MainActor func `a caller on the main actor is on the main actor after the scope`() async throws {
                 let journal = Journal()
                 let returned: Tally = try await journal.write { connection throws(ISO.`9075`.`3`.Error) in
                     let result = Tally()
@@ -371,14 +372,14 @@
                 #expect(returned.count == 1)
             }
 
-            @Test(.timeLimit(.minutes(1))) func `a database is used through an opaque type, and an existential through a generic function`() async throws {
+            @Test(.hang) func `a database is used through an opaque type, and an existential through a generic function`() async throws {
                 let journal = Journal()
                 #expect(try await statements(of: journal) == 1)
                 let existential: any ISO.`9075`.`3`.Database = journal
                 #expect(try await statements(of: existential) == 2)
             }
 
-            @Test(.timeLimit(.minutes(1))) func `a typed throw of the body's own error keeps its type through each scope`() async {
+            @Test(.hang) func `a typed throw of the body's own error keeps its type through each scope`() async {
                 let journal = Journal()
                 await #expect(throws: ISO.`9075`.`3`.Failure<Refusal>.body(Refusal())) {
                     try await journal.read { _ throws(Refusal) in throw Refusal() }
