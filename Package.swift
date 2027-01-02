@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "ISO 9075-3", targets: ["ISO 9075-3"])
+        .library(name: "ISO 9075-3", targets: ["ISO 9075-3"]),
+        .library(name: "ISO 9075-3 Test Support", targets: ["ISO 9075-3 Test Support"]),
     ],
     traits: [
         .trait(name: "Interface", description: "The call-level interface of ISO 9075 Part 3: connection, row and reader")
@@ -30,9 +31,15 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Interface"])),
             ]
         ),
+        .target(
+            name: "ISO 9075-3 Test Support",
+            dependencies: [.target(name: "ISO 9075-3")],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "ISO 9075-3 Tests",
             dependencies: [
+                .target(name: "ISO 9075-3 Test Support"),
                 .target(name: "ISO 9075-3"),
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Interface"])),
             ]
